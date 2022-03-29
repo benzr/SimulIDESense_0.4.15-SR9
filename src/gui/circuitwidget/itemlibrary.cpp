@@ -116,6 +116,19 @@
 #include "voltsource.h"
 #include "wavegen.h"
 #include "ws2812.h"
+
+// experimental ENSTA Bretagne
+#include "ds1621.h"
+#include "led_ue22.h"
+#include "rail_current.h"
+#include "sensor_ldr.h"
+#include "sensor_ldr_ue22.h"  // Arduino
+#include "sensor_ldr_ue12.h"  // Sensor Lab4
+#include "sensor_pt100.h"
+#include "sensor_strain_gauge.h"
+#include "sensor-hall-drv5055.h"
+
+
 //END Item includes
 
 ItemLibrary* ItemLibrary::m_pSelf = 0l;
@@ -263,6 +276,18 @@ void ItemLibrary::loadItems()
     //addItem( new LibraryItem( tr("New Arduinos"),tr("Experimental"), "arduinoUnoIcon.png","", 0l ) );
     //addItem( new LibraryItem( tr("Shields"),tr("Experimental"), "shield.png","", 0l ) );
     //addItem( new LibraryItem( tr("Tools"),tr("Experimental"), "subc.png","", 0l ) );
+
+    // Experimental ENSTA Bretagne
+    addItem( new LibraryItem( tr("Experimental Ensta Bretagne"),tr("Other"), "ensta_experimental.png","", 0l ) );
+    addItem( RailCurrent::libraryItem() );
+    addItem( SensorLdr::libraryItem() );
+    addItem( SensorLdrUe12::libraryItem() );
+    addItem( SensorPt100::libraryItem() );
+    addItem( SensorStrainGauge::libraryItem() );
+    addItem( Ds1621::libraryItem() );
+    addItem( LedUe22::libraryItem() );
+    addItem( SensorLdrUe22::libraryItem() );
+    addItem( SensorHallDrv5055::libraryItem() );
 }
 
 void ItemLibrary::addItem( LibraryItem* item )
