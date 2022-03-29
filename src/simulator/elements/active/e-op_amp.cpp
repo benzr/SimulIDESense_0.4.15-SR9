@@ -30,8 +30,8 @@ eOpAmp::eOpAmp( std::string id )
     m_ePin.resize(5);
 
     m_gain = 1000;
-    m_voltPosDef = 5;
-    m_voltNegDef = 0;
+    m_voltPosDef = 15; // 5;
+    m_voltNegDef = -15; // 0;
     
     resetState();
 }

@@ -27,9 +27,10 @@
 #include "filewidget.h"
 #include "utils.h"
 #include "simuapi_apppath.h"
-
+#include "sharing.h"
 
 MainWindow* MainWindow::m_pSelf = 0l;
+Sharing sharing = Sharing(); // create sharing space for coupling components
 
 MainWindow::MainWindow()
           : QMainWindow()
