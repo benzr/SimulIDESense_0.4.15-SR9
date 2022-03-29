@@ -1,0 +1,23 @@
+get source code from : https://www.simulide.com/p/downloads.html
+
+download and decompress : simulide_0.4.15-SR9_Sources.zip dans ~/MyInstall/simulide/git
+$ mv simulide_0.4.15-SR9_Sources simulide_0.4.15-SR9
+$ cp -rp simulide_0.4.15-SR9 SimulIDESense_0.4.15-SR9
+$ cd SimulIDESense_0.4.15-SR9
+$ mkdir build_linux
+$ cp ../../SimulIDESense_0.4.15-SR1/build_linux/SimulIDE_Build.pro .
+$ cp ../../SimulIDESense_0.4.15-SR1/build_linux/qrc_application.cpp .
+$ qmake
+$ make -j 4
+
+if this is the first dev on a new computer, some extra installs might be required :
+Project ERROR: Unknown module(s) in QT: serialport
+$ sudo apt install libqt5serialport5-dev
+now ok ! go for make
+make
+compilation error
+~../src/simavr/sim/read_elf.c:27:10: fatal error: libelf.h: No such file or directory
+# #include <libelf.h>
+lib elf is missing :
+$ sudo apt install libelf-dev
+
