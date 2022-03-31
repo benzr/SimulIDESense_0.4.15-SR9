@@ -81,6 +81,21 @@ add pictures in ./src/icons/components/ :
  - sensor_pt100_thermometer.png
  - sensor_strain_gauge.png
 
+and declare this pictures in ./src/apllication.qrc
+```xml
+    <qresource prefix="/">
+        <file alias="null.png">../src/icons/components/null.png</file>
+        <!-- ...-->
+        <file alias="sensor_ldr_illumination.png">../src/icons/components/sensor_ldr_illumination.png</file>
+	    <file alias="sensor_pt100_thermometer.png">../src/icons/components/sensor_pt100_thermometer.png</file>
+        <file alias="sensor_strain_gauge.png">../src/icons/components/sensor_strain_gauge.png</file>
+        <file alias="sensor_ldr_illumination_ue22.png">../src/icons/components/sensor_ldr_illumination_ue22.png</file>
+        <file alias="led_ue22.png">../src/icons/components/led_ue22.png</file>
+        <file alias="ensta_experimental.png">../src/icons/components/ensta_experimental.png</file>
+        <file alias="sensor_hall.png">../src/icons/components/sensor_hall.png</file>       
+    </qresource>
+```
+
 add experimental sources gui codes in  ./src/gui/circuitwidget/components/sources/ :
  - rail_current.cpp
  - rail_current.h
@@ -199,4 +214,45 @@ and modify main programm (./src/mainwindow.cpp)  to add sharing
 
 MainWindow* MainWindow::m_pSelf = 0l;
 Sharing sharing = Sharing(); // create sharing space for coupling components
+```
+
+change the light of leds (./src//gui/circuitwidget/components/outputs/ledbase.cpp)
+```c++
+/*
+    color = QColor( m_bright, m_bright, overBight ); // Default = yellow
+
+    if     ( m_ledColor == red )    color = QColor( m_bright,  m_bright/3, overBight );
+    else if( m_ledColor == green )  color = QColor( overBight, m_bright,   m_bright*2/3 );
+    else if( m_ledColor == blue )   color = QColor( overBight, m_bright/2, m_bright );
+    else if( m_ledColor == orange ) color = QColor( m_bright,  m_bright*2/3, overBight );
+    else if( m_ledColor == purple ) color = QColor( m_bright,  overBight,  m_bright*2/3 );
+*/
+int hue = 60; // Default = yellow
+if     ( m_ledColor == red )  hue = 0;
+else if( m_ledColor == green ) hue = 120;
+else if( m_ledColor == blue ) hue = 210; //240;
+else if( m_ledColor == orange ) hue = 60;
+else if( m_ledColor == purple ) hue = 300;			        
+int sat = 255; // Default = Maximum Saturation
+float boost = 1.0;
+if     ( m_ledColor == blue )  boost = 2.5;
+else if( m_ledColor == orange ) boost = 2.0;
+else if( m_ledColor == purple ) boost = 2.0;
+int val = round(m_bright * boost);
+if (val > 255) val = 255;
+color.setHsv(hue,sat,val);
+```
+
+add comparator in mega2560 (./src/simavr/cores/sim_mega2560.c)
+```c
+void m2560_init(struct avr_t * avr)
+{
+	struct mcu_t * mcu = (struct mcu_t*)avr;
+	
+	avr_eeprom_init(avr, &mcu->eeprom);
+    /* ... */
+	avr_uart_init(avr, &mcu->uart3);
+	avr_acomp_init(avr, &mcu->acomp); // try
+	avr_adc_init(avr, &mcu->adc);
+    /* ... */
 ```

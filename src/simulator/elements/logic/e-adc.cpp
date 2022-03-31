@@ -42,6 +42,10 @@ void eADC::setVChanged()
 {
     double volt = m_input[0]->getVolt();
 
+    // added benblop , set limits to input voltage [0,m_maxVolt]
+    if (volt < 0) volt = 0;
+    if (volt > m_maxVolt) volt = m_maxVolt;
+
     int address = (int)(volt*m_maxAddr/m_maxVolt+0.1);
     //qDebug()<<"\n" << "eADC::setVChanged"<<volt << address<<(volt*m_maxAddr/m_maxVolt)<<(int)(volt*m_maxAddr/m_maxVolt);
     for( int i=0; i<m_numOutputs; i++ )

@@ -164,7 +164,15 @@
         
         <file alias="blanc.png">../src/icons/components/blanc.png</file>
         <file alias="font2.png">../src/icons/font/font2.png</file>
-        
+
+        <file alias="sensor_ldr_illumination.png">../src/icons/components/sensor_ldr_illumination.png</file>
+	<file alias="sensor_pt100_thermometer.png">../src/icons/components/sensor_pt100_thermometer.png</file>
+        <file alias="sensor_strain_gauge.png">../src/icons/components/sensor_strain_gauge.png</file>
+        <file alias="sensor_ldr_illumination_ue22.png">../src/icons/components/sensor_ldr_illumination_ue22.png</file>
+        <file alias="led_ue22.png">../src/icons/components/led_ue22.png</file>
+        <file alias="ensta_experimental.png">../src/icons/components/ensta_experimental.png</file>
+        <file alias="sensor_hall.png">../src/icons/components/sensor_hall.png</file>
+       
     </qresource>
 </RCC>
 
