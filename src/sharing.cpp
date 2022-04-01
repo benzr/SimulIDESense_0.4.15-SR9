@@ -1,3 +1,4 @@
+#include <QDebug>
 #include "sharing.h"
 
 Sharing::Sharing()
@@ -23,9 +24,11 @@ float Sharing::GetAverageLedCurrent()
 void Sharing::SetIllumination(float illum)
 {
   illumination = illum;
+  //qDebug() << "set Illumination" << illum ;
 }
 
 float Sharing::GetIllumination()
 {
+  //qDebug() << "get Illumination" << illumination ;
   return illumination;
 }

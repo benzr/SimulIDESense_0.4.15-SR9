@@ -85,7 +85,8 @@ void SensorLdrUe22::updateStep()
     
     if (dt > 0) {
       // combines ambient and red LED//
-      m_sensor_new_resist = sensorFunction (m_sense+sharing.GetIllumination());
+      float m_sense_combined = m_sense+sharing.GetIllumination();
+      m_sensor_new_resist = sensorFunction (m_sense_combined);
       //double dr = m_sensor_new_resist - m_sensor_last_resist;
       //m_sensor_resist = m_sensor_last_resist + dr * (1.0 -exp(-dt/m_tau));
       // set time constant effect as 1st order IIR filter
@@ -93,7 +94,7 @@ void SensorLdrUe22::updateStep()
       setUnit (" ");
       setResist ( m_sensor_resist);
       m_last_step = m_step;
-      //qDebug() << "sharing: " << sharing.GetAverageLedCurrent() << sharing.GetIllumination() << m_sense << m_sensor_resist;  
+      //qDebug() << "LdrUe22 sharing: " << sharing.GetAverageLedCurrent() << sharing.GetIllumination() << m_sense << m_sense_combined << m_sensor_resist;  
     }  
 }
 

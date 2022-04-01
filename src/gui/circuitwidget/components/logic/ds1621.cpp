@@ -33,7 +33,7 @@ Component *Ds1621::construct(QObject *parent, QString type, QString id) {
 LibraryItem *Ds1621::libraryItem() {
   return new LibraryItem(
       tr("Ds1621 I2C Temperature"), tr("Experimental Ensta Bretagne"),
-      "sensor_ldr_illumination_ue22.png", "Ds1621", Ds1621::construct);
+      "sensor_pt100_thermometer.png", "Ds1621", Ds1621::construct);
 }
 
 Ds1621::Ds1621(QObject *parent, QString type, QString id)
@@ -194,7 +194,7 @@ void Ds1621::setVChanged() // Some Pin Changed State, Manage it
 void Ds1621::readByte() // read commands from I2C
 {
   int value = m_rxReg;
-  printf("Ds1621::readByte value %X\n", value);
+  //printf("Ds1621::readByte value %X\n", value);
   write_count = 1; // default one byte read
   if (m_cmd_access_config) {
     m_access_config = value;
@@ -262,8 +262,8 @@ void Ds1621::writeByte() // Read from RAM
       m_txReg = temperature_slope;
       write_count--;
     }
-    printf("Ds1621::writeByte %2X (%d,%2X) %d %d\n", temperature_reg, m_txReg,
-           m_txReg, m_state, write_count);
+    //printf("Ds1621::writeByte %2X (%d,%2X) %d %d\n", temperature_reg, m_txReg,
+    //       m_txReg, m_state, write_count);
     eI2C::writeByte();
   }
   /*
@@ -295,30 +295,30 @@ void Ds1621::setCcode(int code) { m_cCode = code; }
 void Ds1621::temperature_to_registers() {
   if (m_conversion) {
     if ((continuous_mode) || (oneshot_mode)) {
-      int temperature_lr2;
-      temperature_lr2 = int(m_temperature * 2);
-      int temperature_lr = m_temperature;
-      if (m_temperature < 0)
-        temperature_lr = m_temperature - 0.5;
-      printf("%f %d %d\n", m_temperature, temperature_lr2, temperature_lr);
-      int msbyte = temperature_lr;
-      if (msbyte < 0)
-        msbyte += 256;
-      int lsbyte = 128 * (temperature_lr2 % 2);
-      if (lsbyte < 0)
-        lsbyte = -lsbyte;
-      int slope = 16;
-      int count = slope * (0.75 + temperature_lr - m_temperature);
-      printf("%d %d %d %d\n", msbyte, lsbyte, count, slope);
-      temperature_msbyte = msbyte;
-      temperature_lsbyte = lsbyte;
-      temperature_slope = slope;
-      temperature_count = count;
-      qDebug() << "Ds1621::temperature_to_registers" << m_temperature
-               << temperature_lr << temperature_msbyte << temperature_lsbyte
-               << temperature_count << temperature_slope;
-      // temperature_msbyte = 0x8075;
-      // temperature_lsbyte = 0x40;
+      // make comptutations with absolute value
+      float temperature_abs = m_temperature;
+      if (temperature_abs < 0.0) {
+        temperature_abs = -temperature_abs;
+      }
+      temperature_msbyte = (int)temperature_abs;
+      float temperature_frac = temperature_abs - temperature_msbyte;
+      if (temperature_frac >= 0.75) {
+        temperature_msbyte += 1;
+      }
+      temperature_lsbyte = 0;
+      if ((temperature_frac >= 0.25) && (temperature_frac < 0.75)) {
+        temperature_lsbyte = 0x80;
+      }
+      // compute high resolution
+      temperature_slope = 16;
+      temperature_count = temperature_slope * (0.75 + temperature_msbyte - temperature_abs);
+      // take sign into account
+      if (m_temperature < 0.0) {
+        temperature_msbyte = -temperature_msbyte;
+      }
+      //qDebug() << "Ds1621::temperature_to_registers" << m_temperature
+      //         << temperature_msbyte << temperature_lsbyte
+      //         << temperature_count << temperature_slope;
       oneshot_mode = false;
     }
   }
