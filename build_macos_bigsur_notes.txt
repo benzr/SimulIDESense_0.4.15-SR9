@@ -1,0 +1,19 @@
+cd
+cd simulide
+git clone https://gitlab.ensta-bretagne.fr/zerrbe/SimulIDESense_0.4.15-SR9.git
+cd SimulIDESense_0.4.15-SR9
+cp SimulIDE_MacOs_Catalina.pro SimulIDE_MacOs_BigSur.pro
+mkdir build_macos_bigsur
+cd build_macos_bigsur
+cp ../build_macos_catalina/SimulIDE_Build.pro .
+vi SimulIDE_Build.pro
+source ../../initqt5.15
+qmake
+make -j 4
+make -j 4
+./executables/SimulIDE_0.4.15-SR9/simulide.app/Contents/MacOS/simulide
+rm -Rf /Applications/simulide.app
+cd executables/SimulIDE_0.4.15-SR9
+macdeployqt simulide.app
+cp -R simulide.app /Applications
+zip -r  SimulIDE_0.4.15-SR9-MacOs-bigsur.zip ./simulide.app
