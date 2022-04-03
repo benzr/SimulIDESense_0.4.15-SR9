@@ -31,10 +31,10 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-//#ifndef _WIN32
+#ifndef _WIN32
 #include <libelf.h>
 #include <gelf.h>
-//#endif
+#endif
 #include "sim_elf.h"
 #include "sim_vcd_file.h"
 #include "avr_eeprom.h"
@@ -192,7 +192,7 @@ avr_load_firmware(
 
     return 0;
 }
-//#ifndef _WIN32
+#ifndef _WIN32
 static void
 elf_parse_mmcu_section(
 		elf_firmware_t * firmware,
@@ -449,4 +449,4 @@ int elf_read_firmware(const char * file, elf_firmware_t * firmware)
 	close(fd);
 	return 0;
 }
-//#endif
+#endif

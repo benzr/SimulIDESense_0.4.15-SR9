@@ -27,6 +27,17 @@
 
 #include "sim_utils.h"
 
+char *strsep(char **stringp, const char *delim) {
+    char *rv = *stringp;
+    if (rv) {
+        *stringp += strcspn(*stringp, delim);
+        if (**stringp)
+            *(*stringp)++ = '\0';
+        else
+            *stringp = 0; }
+    return rv;
+}
+
 static argv_p argv_realloc( argv_p argv, uint32_t size )
 {
     argv = realloc(argv, sizeof(argv_t) + (size * sizeof(argv->argv[0])));

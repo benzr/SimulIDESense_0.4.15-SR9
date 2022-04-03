@@ -173,7 +173,7 @@ bool AvrProcessor::loadFirmware( QString fileN )
             }
         }
     }
-//#ifndef _WIN32
+#ifndef _WIN32
     else if( fileN.endsWith(".elf") )
     {
         f.flashsize = 0;
@@ -185,7 +185,7 @@ bool AvrProcessor::loadFirmware( QString fileN )
             return false;
         }
     }
-//#endif
+#endif
     else                                    // File extension not valid
     {
         QMessageBox::warning(0,tr("Error:"), tr("%1 should be .hex or .elf\n").arg(fileN) );
