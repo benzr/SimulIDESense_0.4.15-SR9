@@ -1,4 +1,18 @@
-# SimulIDE 0.3.10
+# Forewords
+A couple of years ago, I discovered SimulIDE and I found it very interesting for teaching electronics when using both simulation and real boards. Previously, I used a commercial software that worked fine with existing components. However, it was nearly impossible to easily add new components. Following the advices of arcachofo, I found that SimulIDE was a very good tool to add new components specific to mmy labs.
+This repo tries to summarize how to customize SimulIDE for your personal needs.
+
+But before modifying SimulmIDE, I strongly recommend, to have look at the main SimulIDE site :
+https://www.simulide.com/p/home.html
+
+and at the forum :
+https://simulide.forumotion.com/
+
+You will see that plenty of useful components have already been implemented.
+
+# SimulIDE
+
+## SimulIDE 0.3.10
 
 Electronic Circuit Simulator
 
@@ -18,7 +32,7 @@ SimulIDE also features a code Editor and Debugger for GcBasic, Arduino, PIC asm 
 Editor/Debugger is still in it's firsts stages of development, with basic functionalities, but it is possible to write, compile and basic debugging with breakpoints, watch registers and global variables.
 
 
-## Building SimulIDE:
+### Building SimulIDE:
 
 Build dependencies:
 
@@ -49,7 +63,7 @@ In folder build_XX/release/SimulIDE_x.x.x you will find executable and all files
 
 
 
-## Running SimulIDE:
+### Running SimulIDE:
 
 Run time dependencies:
 
@@ -70,7 +84,8 @@ SimuliDE executable is in bin folder.
 No need for installation, place SimulIDE folder wherever you want and run the executable.
 
 
-## Adding ENSTA Bretagne experimental stuff
+# Modifying SimulIDE
+## Adding ENSTA Bretagne experimental components
 
 add pictures in ./src/icons/components/ :
  - ensta_experimental.png
@@ -167,7 +182,7 @@ void ItemLibrary::loadItems()
 ```
 
 put symetrical power supply as default for opamps
-in
+in ./src/simulator/elements/active/e-op_amp.cpp
 ```c++
 eOpAmp::eOpAmp( std::string id )
       : eElement( id )
@@ -183,7 +198,7 @@ eOpAmp::eOpAmp( std::string id )
 ```
 
 set voltage limit in ADC
-in 
+in ./src/simulator/elements/logic/e-adc.cpp
 ```c++
 void eADC::setVChanged()
 {
@@ -204,7 +219,11 @@ void eADC::setVChanged()
 }
 ```
 
-add sharing stuff for led and ldr communication in ./src 
+In some cases, it is interseting to share informations between components. For example, a photoresistor sensor can measure both the lighting of a LED nearby and the environnment lighting.
+THe photoresitive sensor must know the light produced by the LED. 
+This has been tested by adding a sharing function that allows for the LED to give its illumination to the photresistor. Currently, it's very badly implemeented (just for test)
+
+add sharing function for led and ldr communication in ./src 
  - sharing.cpp
  - sharing.h
 
