@@ -3,12 +3,11 @@ A couple of years ago, I discovered SimulIDE and I found it very interesting for
 This repo tries to summarize how to customize SimulIDE for your personal needs.
 
 But before modifying SimulIDE, I strongly recommend, to have look at the main SimulIDE site :
-https://www.simulide.com/p/home.html
-
-and at the forum :
+https://www.simulide.com/p/home.html and at the forum :
 https://simulide.forumotion.com/
-
 You will see that plenty of useful components have already been implemented.
+
+This README recalls the main features of SimulIDE and then, shows how it was modified to be used in my electronic and sensors labs.
 
 # SimulIDE
 
@@ -87,7 +86,7 @@ No need for installation, place SimulIDE folder wherever you want and run the ex
 # Modifying SimulIDE
 ## Adding ENSTA Bretagne experimental components
 
-### Addin new components
+### Adding new components
 add pictures in ./src/icons/components/ :
  - ensta_experimental.png
  - led_ue22.png
@@ -181,7 +180,26 @@ void ItemLibrary::loadItems()
     addItem( SensorHallDrv5055::libraryItem() );
 }
 ```
-### changing some parameters
+
+### Sharing information between componenets
+
+In some cases, it is interseting to share informations between components. For example, a photoresistor sensor can measure both the lighting of a LED nearby and the environnment lighting.
+THe photoresitive sensor must know the light produced by the LED. 
+This has been tested by adding a sharing function that allows for the LED to give its illumination to the photresistor. Currently, it's very badly implemeented (just for test)
+
+add sharing function for led and ldr in ./src 
+ - sharing.cpp
+ - sharing.h
+
+and modify main programm (./src/mainwindow.cpp)  to add sharing
+```c++
+#include "sharing.h"
+
+MainWindow* MainWindow::m_pSelf = 0l;
+Sharing sharing = Sharing(); // create sharing space for coupling components
+```
+
+### Making minor changes in the existing code
 
 put symetrical power supply as default for opamps
 in ./src/simulator/elements/active/e-op_amp.cpp
@@ -220,27 +238,6 @@ void eADC::setVChanged()
     }
 }
 ```
-
-### Sharing information between componenets
-
-In some cases, it is interseting to share informations between components. For example, a photoresistor sensor can measure both the lighting of a LED nearby and the environnment lighting.
-THe photoresitive sensor must know the light produced by the LED. 
-This has been tested by adding a sharing function that allows for the LED to give its illumination to the photresistor. Currently, it's very badly implemeented (just for test)
-
-add sharing function for led and ldr in ./src 
- - sharing.cpp
- - sharing.h
-
-and modify main programm (./src/mainwindow.cpp)  to add sharing
-```c++
-#include "sharing.h"
-
-MainWindow* MainWindow::m_pSelf = 0l;
-Sharing sharing = Sharing(); // create sharing space for coupling components
-```
-
-### Changes in existing code
-
 change the light of leds (./src/gui/circuitwidget/components/outputs/ledbase.cpp)
 ```c++
 /*

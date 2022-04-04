@@ -239,7 +239,7 @@ void Ds1621::readByte() // read commands from I2C
   eI2C::readByte();
 }
 
-void Ds1621::writeByte() // Read from RAM
+void Ds1621::writeByte() // write data on I2C
 {
   m_txReg = 0;
   if (write_count > 0) {
@@ -253,7 +253,7 @@ void Ds1621::writeByte() // Read from RAM
         write_count--;
       }
     } else if ((temperature_reg == 0xAB) && (write_count == 1)) {
-      m_txReg = temperature_lsbyte; // for debug
+      m_txReg = temperature_lsbyte; // for debug (0xAB register does not exists)
       write_count--;
     } else if ((temperature_reg == 0xA8) && (write_count == 1)) {
       m_txReg = temperature_count;
@@ -266,12 +266,6 @@ void Ds1621::writeByte() // Read from RAM
     //       m_txReg, m_state, write_count);
     eI2C::writeByte();
   }
-  /*
-  m_txReg = 0x45;
-  m_txReg |= (0x23 << 8);
-  //qDebug()<<"Ds1621::writeByte"<<m_txReg;
-  eI2C::writeByte();
-  */
 }
 void Ds1621::startWrite() {
   // qDebug() << "Ds1621::startWrite";
