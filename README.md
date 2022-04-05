@@ -9,6 +9,9 @@ You will see that plenty of useful components have already been implemented.
 
 This README recalls the main features of SimulIDE and then, shows how it was modified to be used in my electronic and sensors labs.
 
+The last working version of the experimental executables of this SimulIDE customization can be found here :
+https://enstabretagne-my.sharepoint.com/:f:/g/personal/benoit_zerr_ensta-bretagne_org/Ej3fQvS4dttKun4fZBVOtuMBkK3LiQk6xvruii33L92OFg?e=cDpFFb
+
 # SimulIDE
 
 ## SimulIDE 0.3.10
