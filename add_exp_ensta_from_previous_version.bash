@@ -40,6 +40,10 @@ cp $src_path/${sub_path}/ds1621.h ${dst_path}/${sub_path}/
 cp $src_path/${sub_path}/logic_sensor.cpp ${dst_path}/${sub_path}/
 cp $src_path/${sub_path}/logic_sensor.h ${dst_path}/${sub_path}/
 
+sub_path=src/gui/circuitwidget/components/meters
+cp $src_path/${sub_path}/probe.cpp ${dst_path}/${sub_path}/
+cp $src_path/${sub_path}/probe.h ${dst_path}/${sub_path}/
+
 sub_path=/src/simulator/elements/passive
 cp $src_path/${sub_path}/e-sensor-hall-drv5055.cpp ${dst_path}/${sub_path}/
 cp $src_path/${sub_path}/e-sensor-hall-drv5055.h ${dst_path}/${sub_path}/
