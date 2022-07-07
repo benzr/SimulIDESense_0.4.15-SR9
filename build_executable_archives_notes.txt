@@ -1,0 +1,11 @@
+1) Linux
+go in the executable folder
+$ cd build_linux/executables/
+and create a compressed archive
+$ tar cfz /tmp/SimulIDE_0.4.15-SR9-linux.tgz ./SimulIDE_0.4.15-SR9
+upload it on OneDrive and on the webpage
+$ sudo cp /tmp/SimulIDE_0.4.15-SR9-linux.tgz /mnt/webperso/zerrbe/filerepo/SimulIDE/
+
+
+2) Windows
+
