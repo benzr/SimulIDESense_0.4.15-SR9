@@ -1,18 +1,38 @@
- cd SimulIDE-Arduino
- git clone https://gitlab.ensta-bretagne.fr/zerrbe/SimulIDESense_0.4.15-SR9.git
- cd SimulIDESense_0.4.15-SR9
- SimulIDE_MacOs_Catalina.pro
- cd build_macos_catalina
- vi SimulIDE_Build.pro
- more ../../../init_qt
- PATH=/Users/byodtest/Qt5.14.2/5.14.2/clang_64/bin:$PATH
- export PATH
- qmake
- make -j 4
- make -j 4
- ./executables/SimulIDE_0.4.15-SR9/simulide.app/Contents/MacOS/simulide
- rm -Rf /Applications/simulide.app
- cd executables/SimulIDE_0.4.15-SR9
- macdeployqt simulide.app
- cp -R simulide.app /Applications
- zip -r  SimulIDE_0.4.15-SR9-MacOs-catalina.zip ./simulide.app
+$ cd SimulIDE-Arduino
+get the repo (clone or pull)
+$  git clone https://gitlab.ensta-bretagne.fr/zerrbe/SimulIDESense_0.4.15-SR9.git
+$  cd SimulIDESense_0.4.15-SR9
+or 
+$ cd SimulIDESense_0.4.15-SR9
+$ git pull
+
+the qt project is defined in : SimulIDE_MacOs_Catalina.pro
+
+build the project
+$ cd build_macos_catalina
+the project is in  SimulIDE_Build.pro which calls SimulIDE_MacOs_Catalina.pro
+
+init Qt 'in init_qt file on byodtest user root
+show content : 
+$ more ../../../init_qt
+PATH=/Users/byodtest/Qt5.14.2/5.14.2/clang_64/bin:$PATH
+export PATH
+and execute the commands (by running init_qt or cut/paste commands)
+$ PATH=/Users/byodtest/Qt5.14.2/5.14.2/clang_64/bin:$PATH
+$ export PATH
+
+build SimulIDE
+$  qmake
+$  make -j 4
+
+test it
+$ ./executables/SimulIDE_0.4.15-SR9/simulide.app/Contents/MacOS/simulide
+
+create the app image to distribute
+$ cd executables/SimulIDE_0.4.15-SR9
+$ macdeployqt simulide.app
+$ zip -r  SimulIDE_0.4.15-SR9-MacOs-catalina.zip ./simulide.app
+
+replace old app with the new version
+$ rm -Rf /Applications/simulide.app
+$ cp -R simulide.app /Applications
