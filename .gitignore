@@ -7,6 +7,7 @@ build_linux/Makefile
 build_linux/qrc_application.cpp
 build_linux/.qmake.stash
 build_linux/debug
+build_linux/ui_*.h
 build_windows10/build
 build_windows10/executables
 build_windows10/Makefile
