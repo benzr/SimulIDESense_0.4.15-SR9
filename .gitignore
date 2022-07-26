@@ -27,7 +27,7 @@ build_macos_catalina/Makefile
 build_macos_catalina/qrc_application.cpp
 build_macos_catalina/.qmake.stash
 build_macos_catalina/debug
-build_macos_calalina/release
+build_macos_catalina/release
 build_macos_bigsur/build
 build_macos_bigsur/executables
 build_macos_bigsur/Makefile
@@ -36,3 +36,4 @@ build_macos_bigsur/.qmake.stash
 build_macos_bigsur/debug
 build_macos_bigsur/release
 simulide.exe
+.DS_Store

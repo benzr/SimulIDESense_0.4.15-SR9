@@ -1,0 +1,18 @@
+1) Linux
+go in the executable folder
+$ cd build_linux/executables/
+and create a compressed archive
+$ tar cfz /tmp/SimulIDE_0.4.15-SR9-linux.tgz ./SimulIDE_0.4.15-SR9
+upload it on OneDrive and on the webpage
+$ sudo cp /tmp/SimulIDE_0.4.15-SR9-linux.tgz /mnt/webperso/zerrbe/filerepo/SimulIDE/
+
+
+2) Windows10
+start QT-Creator
+load SimulIDE_Build.pro
+clic "Build" menu and 'Build  "SimulIDE_Build.pro"'
+then to deploy it open a terminal, suppose we are in folder SimulIDESense_0.4.15-SR9
+$ cd build_windows10\executables\SimulIDE_0.4.15-SR9\bin
+$ SET PATH=C:\Qt\5.15.1\mingw81_32\bin;C:\Qt\Tools\mingw810_32\bin;C:\Qt\5.15.1\mingw81_32\bin;%PATH%
+$ windeployqt simulide.exe
+Then Zip the folder SimulIDE_0.4.15.SR9

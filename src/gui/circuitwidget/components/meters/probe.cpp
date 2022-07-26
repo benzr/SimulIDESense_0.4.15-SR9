@@ -151,10 +151,25 @@ void Probe::setVolt( double volt )
 
     m_voltIn = volt;
 
+    /* old version with 2 decimal digits
     if( fabs(volt) < 0.01 ) volt = 0;
     int dispVolt = int( volt*100+0.5 );
     
     m_valLabel->setPlainText( QString("%1 V").arg(double(dispVolt)/100) );
+    */
+
+    // new version with  V/mV switch and 2 to 3 digits
+    double decimal_digit = 1000;
+    if ( fabs(volt) >= 1.0 ) {
+    	int dispVolt = int( volt*decimal_digit+0.5 );
+	    m_valLabel->setPlainText( QString("%1 V").arg(double(dispVolt)/decimal_digit) );
+    } else if ( fabs(volt) > 0.00001 ) {
+    	int dispMilliVolt = int( volt*decimal_digit*1000+0.5 );
+	    m_valLabel->setPlainText( QString("%1 mV").arg(double(dispMilliVolt)/decimal_digit) );
+    } else {
+    	m_valLabel->setPlainText( QString("0 V") );
+    }
+
 
     update();       // Repaint
 }
