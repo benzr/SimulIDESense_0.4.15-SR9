@@ -1,19 +1,41 @@
-cd
-cd simulide
-git clone https://gitlab.ensta-bretagne.fr/zerrbe/SimulIDESense_0.4.15-SR9.git
-cd SimulIDESense_0.4.15-SR9
-cp SimulIDE_MacOs_Catalina.pro SimulIDE_MacOs_BigSur.pro
-mkdir build_macos_bigsur
-cd build_macos_bigsur
-cp ../build_macos_catalina/SimulIDE_Build.pro .
-vi SimulIDE_Build.pro
-source ../../initqt5.15
-qmake
-make -j 4
-make -j 4
-./executables/SimulIDE_0.4.15-SR9/simulide.app/Contents/MacOS/simulide
-rm -Rf /Applications/simulide.app
-cd executables/SimulIDE_0.4.15-SR9
-macdeployqt simulide.app
-cp -R simulide.app /Applications
-zip -r  SimulIDE_0.4.15-SR9-MacOs-bigsur.zip ./simulide.app
+$ cd
+$ cd simulide
+get the repo (clone or pull)
+$  git clone https://gitlab.ensta-bretagne.fr/zerrbe/SimulIDESense_0.4.15-SR9.git
+$  cd SimulIDESense_0.4.15-SR9
+or 
+$ cd SimulIDESense_0.4.15-SR9
+$ git pull
+
+the qt project is defined in : SimulIDE_MacOs_BigSur.pro
+
+build the project
+$ cd build_macos_bigsur
+the project is in  SimulIDE_Build.pro which calls SimulIDE_MacOs_Catalina.pro
+
+init Qt 'in initqt5.15 file on byodtest user root
+show content :
+$ more ../../initqt5.15 
+PATH=/Users/byodtest/Qt/5.15.2/clang_64/bin:$PATH
+export PATH
+execute it :
+$ source ../../initqt5.15
+
+build SimulIDE
+$  qmake
+$  make -j 4
+
+test it
+$ ./executables/SimulIDE_0.4.15-SR9/simulide.app/Contents/MacOS/simulide
+
+create the app image to distribute
+$ cd executables/SimulIDE_0.4.15-SR9
+$ macdeployqt simulide.app
+$ zip -r  SimulIDE_0.4.15-SR9-MacOs-bigsur.zip ./simulide.app
+
+replace old app with the new version
+$ rm -Rf /Applications/simulide.app
+$ cp -R simulide.app /Applications
+
+
+
