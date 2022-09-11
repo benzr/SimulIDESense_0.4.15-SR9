@@ -23,11 +23,14 @@
 #include "e-op_amp.h"
 #include "e-source.h"
 #include "simulator.h"
+#include <QDebug>
 
 eOpAmp::eOpAmp( std::string id )
       : eElement( id )
 {
     m_ePin.resize(5);
+
+    debug_id = id;
 
     m_gain = 1000;
     m_voltPosDef = 15; // 5;
@@ -53,12 +56,21 @@ void eOpAmp::resetState()
     
     m_lastOut = 0;
     m_lastIn  = 0;
-    m_k = 1e-6/m_gain;
+    m_delta_out = 1e-5;
+    m_k = m_delta_out/m_gain;
     m_firstStep = true;
 }
 
 void eOpAmp::setVChanged() // Called when input pins nodes change volt
 {
+    bool do_print = false;
+    if (debug_id == "opAmp-1")
+        do_print = true;
+    double tcus = (double)(Simulator::self()->step())*1000.0;
+
+    if (do_print)
+        qDebug() << tcus << "v changed in"  << debug_id.c_str() << ", V+" << m_ePin[0]->getVolt() << ", V-" << m_ePin[1]->getVolt() << ",first" << m_firstStep;
+
     if( m_powerPins )
     {
         m_voltPos = m_ePin[3]->getVolt();
@@ -71,24 +83,79 @@ void eOpAmp::setVChanged() // Called when input pins nodes change volt
     }
     double vd = m_ePin[0]->getVolt()-m_ePin[1]->getVolt();
 
-    //qDebug() << "lastIn " << m_lastIn << "vd " << vd ;
+    if (do_print)
+        qDebug() << "lastIn " << m_lastIn << "vd " << vd ;
     
-    double out = vd * m_gain;
+    double out = 0.0;
+    if ( m_firstStep ) {
+            out = vd * 0.1;
+            m_firstStep =false;
+    }
+    else {
+        if (do_print)
+            qDebug() << "dV+" << m_ePin[0]->getVolt()-m_lastVPlus << "dV-" << m_ePin[1]->getVolt()-m_lastVMinus;
+    }
     if     ( out > m_voltPos ) out = m_voltPos;
     else if( out < m_voltNeg ) out = m_voltNeg;
     
-    //qDebug() << "lastOut " << m_lastOut << "out " << out << abs(out-m_lastOut)<< "<1e-5 ??";
+    if (do_print)
+            qDebug() << "lastOut " << m_lastOut << "out " << out << abs(out-m_lastOut)<< "<" << m_accuracy;
+    
+    m_lastIn  = vd;
+    m_lastVPlus = m_ePin[0]->getVolt();
+    m_lastVMinus = m_ePin[1]->getVolt();
+    m_lastOut = out;
+    
+    m_ePin[2]->stampCurrent( out/cero_doub );
+    if (do_print)
+            qDebug() << "-----------------------------";
+}
+
+void eOpAmp::setVChangedOld() // Called when input pins nodes change volt
+{
+    bool do_print = false;
+    if (debug_id == "opAmp-1")
+        do_print = true;
+    double tcus = (double)(Simulator::self()->step())*1000.0;
+
+    if (do_print)
+        qDebug() << tcus << "v changed in"  << debug_id.c_str() << "V+" << m_ePin[0]->getVolt() << "V-" << m_ePin[1]->getVolt();
+    if( m_powerPins )
+    {
+        m_voltPos = m_ePin[3]->getVolt();
+        m_voltNeg = m_ePin[4]->getVolt();
+    }
+    else
+    {
+        m_voltPos = m_voltPosDef;
+        m_voltNeg = m_voltNegDef;
+    }
+    double vd = m_ePin[0]->getVolt()-m_ePin[1]->getVolt();
+
+    if (do_print)
+        qDebug() << "lastIn " << m_lastIn << "vd " << vd ;
+    
+    double out = vd * m_gain;
+    out = m_lastOut;
+    if     ( out > m_voltPos ) out = m_voltPos;
+    else if( out < m_voltNeg ) out = m_voltNeg;
+    
+    if (do_print)
+            qDebug() << "lastOut " << m_lastOut << "out " << out << abs(out-m_lastOut)<< "<" << m_accuracy;
 
     if( fabs(out-m_lastOut) < m_accuracy )
+    if( fabs(out-m_lastOut) < m_accuracy*100.0 )
     {
         m_firstStep = true;
+        if (do_print)
+            qDebug() << "first step" << m_firstStep ;
         return;
     }
 
     if( m_firstStep )                  // First step after a convergence
     {
-        double dOut = -1e-6;           // Do a tiny step to se what happens
-        if( vd>0 ) dOut = 1e-6;
+        double dOut = -m_delta_out;           // Do a tiny step to se what happens
+        if( vd>0 ) dOut = m_delta_out;
         
         out = m_lastOut + dOut;
         m_firstStep = false;
@@ -100,7 +167,9 @@ void eOpAmp::setVChanged() // Called when input pins nodes change volt
             double dIn  = fabs(m_lastIn-vd); // Input diff with last step
             
             // Guess next converging output:
-            out = (m_lastOut*dIn + vd*1e-6)/(dIn + m_k);
+            out = (m_lastOut*dIn + vd*m_delta_out)/(dIn + m_k);
+            if (do_print)
+                qDebug() << "--------> close loop" << "din" << dIn << "out" << out;
         }
         m_firstStep = true;
     }
@@ -108,7 +177,8 @@ void eOpAmp::setVChanged() // Called when input pins nodes change volt
     if     ( out >= m_voltPos ) out = m_voltPos;
     else if( out <= m_voltNeg ) out = m_voltNeg;
     
-    //qDebug()<< "lastOut " << m_lastOut << "out " << out << "dOut" << dOut  << "converged" << m_firstStep;
+    if (do_print)
+        qDebug()<< "lastOut " << m_lastOut << "out " << out  << "first step" << m_firstStep;
     
     m_lastIn  = vd;
     m_lastOut = out;
