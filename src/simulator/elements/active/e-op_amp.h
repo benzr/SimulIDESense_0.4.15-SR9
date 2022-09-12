@@ -34,7 +34,6 @@ class MAINMODULE_EXPORT eOpAmp : public eElement
         virtual void stamp();
         virtual void resetState();
         virtual void setVChanged();
-        virtual void setVChangedOld();
         
         virtual double gain();
         virtual void setGain( double gain );
@@ -53,8 +52,6 @@ class MAINMODULE_EXPORT eOpAmp : public eElement
         
     protected:
         eSource* m_output;
-
-        std::string debug_id;
         
         bool m_firstStep;
         bool m_powerPins;
@@ -68,10 +65,6 @@ class MAINMODULE_EXPORT eOpAmp : public eElement
         double m_voltNegDef;
         double m_lastOut;
         double m_lastIn;
-        double m_delta_out;
-
-        double m_lastVPlus;
-        double m_lastVMinus;
 };
 
 
