@@ -81,34 +81,40 @@ void eOpAmp::setVChanged() // Called when input pins nodes change volt
         m_voltPos = m_voltPosDef;
         m_voltNeg = m_voltNegDef;
     }
-    double vd = m_ePin[0]->getVolt()-m_ePin[1]->getVolt();
+    double vd = 0.0;
 
     if (do_print)
         qDebug() << "lastIn " << m_lastIn << "vd " << vd ;
     
     double out = 0.0;
+    bool save_state = false;
     if ( m_firstStep ) {
+            vd = m_ePin[0]->getVolt()-m_ePin[1]->getVolt();
             out = vd * 0.1;
             m_firstStep =false;
+            save_state = true;
     }
     else {
+        vd = m_lastIn;
         if (do_print)
             qDebug() << "dV+" << m_ePin[0]->getVolt()-m_lastVPlus << "dV-" << m_ePin[1]->getVolt()-m_lastVMinus;
         //m_firstStep = true;
         out = 0.0;
+        double g = 0.0;
         double d_out = m_lastOut;
         double d_VPlus =  m_ePin[0]->getVolt() - m_lastVPlus;
         if (abs(d_VPlus) > m_accuracy) {
-            out += (d_out/d_VPlus) * m_lastVPlus;
+            g += (d_out/d_VPlus);
         } 
         if (do_print)
-            qDebug() << "d_VPlus" << d_VPlus << "out" << out;
+            qDebug() << "d_VPlus" << d_VPlus << "g" << g;
         double d_VMinus =  m_ePin[1]->getVolt() - m_lastVMinus;
         if (abs(d_VMinus) > m_accuracy) {
-            out += (d_out/d_VMinus) * m_lastVMinus;
+            g += (d_out/d_VMinus);
         } 
         if (do_print)
-            qDebug() << "d_VMinus" << d_VMinus << "out" << out;
+            qDebug() << "d_VMinus" << d_VMinus << "g" << g;
+        out = g * m_lastIn;
     }
     if     ( out > m_voltPos ) out = m_voltPos;
     else if( out < m_voltNeg ) out = m_voltNeg;
@@ -116,11 +122,12 @@ void eOpAmp::setVChanged() // Called when input pins nodes change volt
     if (do_print)
             qDebug() << "lastOut " << m_lastOut << "out " << out << abs(out-m_lastOut)<< "<" << m_accuracy;
     
-    m_lastIn  = vd;
-    m_lastVPlus = m_ePin[0]->getVolt();
-    m_lastVMinus = m_ePin[1]->getVolt();
-    m_lastOut = out;
-    
+    if (save_state) {
+        m_lastIn  = vd;
+        m_lastVPlus = m_ePin[0]->getVolt();
+        m_lastVMinus = m_ePin[1]->getVolt();
+        m_lastOut = out;
+    }
     m_ePin[2]->stampCurrent( out/cero_doub );
     if (do_print)
             qDebug() << "-----------------------------";
