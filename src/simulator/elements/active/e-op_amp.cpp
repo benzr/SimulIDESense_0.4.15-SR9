@@ -94,6 +94,21 @@ void eOpAmp::setVChanged() // Called when input pins nodes change volt
     else {
         if (do_print)
             qDebug() << "dV+" << m_ePin[0]->getVolt()-m_lastVPlus << "dV-" << m_ePin[1]->getVolt()-m_lastVMinus;
+        //m_firstStep = true;
+        out = 0.0;
+        double d_out = m_lastOut;
+        double d_VPlus =  m_ePin[0]->getVolt() - m_lastVPlus;
+        if (abs(d_VPlus) > m_accuracy) {
+            out += (d_out/d_VPlus) * m_lastVPlus;
+        } 
+        if (do_print)
+            qDebug() << "d_VPlus" << d_VPlus << "out" << out;
+        double d_VMinus =  m_ePin[1]->getVolt() - m_lastVMinus;
+        if (abs(d_VMinus) > m_accuracy) {
+            out += (d_out/d_VMinus) * m_lastVMinus;
+        } 
+        if (do_print)
+            qDebug() << "d_VMinus" << d_VMinus << "out" << out;
     }
     if     ( out > m_voltPos ) out = m_voltPos;
     else if( out < m_voltNeg ) out = m_voltNeg;
