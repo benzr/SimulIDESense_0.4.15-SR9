@@ -72,6 +72,8 @@ class MAINMODULE_EXPORT eOpAmp : public eElement
 
         double m_lastVPlus;
         double m_lastVMinus;
+
+        int m_count = 0;
 };
 
 
